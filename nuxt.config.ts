@@ -1,5 +1,5 @@
 import { navigation } from "./shared/site";
-import { systemThemeQuery, themeStorageKey } from "./shared/theme";
+import { systemThemeQuery, themeFavicons, themeStorageKey } from "./shared/theme";
 
 const initializeTheme = `(() => {
   let saved;
@@ -23,7 +23,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: "en" },
-      link: [{ rel: "icon", type: "image/png", href: "/favicon.png" }],
+      link: [{ key: "site-favicon", rel: "icon", type: "image/png", sizes: "64x64", href: themeFavicons.dark }],
       script: [{ id: "initialize-theme", innerHTML: initializeTheme, tagPriority: "critical" }],
     },
   },

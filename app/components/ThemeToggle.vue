@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Moon, Sun } from "@lucide/vue";
-import { isTheme, systemThemeQuery, themeColors, themeStorageKey, type Theme } from "#shared/theme";
+import { isTheme, systemThemeQuery, themeColors, themeFavicons, themeStorageKey, type Theme } from "#shared/theme";
 
 const theme = ref<Theme>("dark");
 let preference: Theme | undefined;
@@ -8,6 +8,7 @@ let systemScheme: MediaQueryList | undefined;
 
 useHead(() => ({
   meta: [{ name: "theme-color", content: themeColors[theme.value] }],
+  link: [{ key: "site-favicon", rel: "icon", type: "image/png", sizes: "64x64", href: themeFavicons[theme.value] }],
 }));
 
 function applyTheme(next: Theme) {
