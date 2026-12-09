@@ -10,7 +10,7 @@ export type Theme = keyof typeof themeColors;
 
 export const themeFavicons = {
   dark: "/favicon.png",
-  light: "/favicon-light.png",
+  light: "/favicon-light-fj.png",
 } as const satisfies Record<Theme, string>;
 
 export function isTheme(value: unknown): value is Theme {
