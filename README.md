@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Fujianmian
 
-## Getting Started
+Heng Jun Yong’s full-stack developer portfolio and résumé, built with Nuxt 4 and Vue.
 
-First, run the development server:
+## Local development
 
-```bash
+Use Node.js 26 LTS.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [the local site](http://localhost:3000). Run `npm run typecheck` to check the Vue and TypeScript code, and `npm run build` followed by `npm start` to preview the production build locally.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Edit the profile, résumé, projects, and timeline in `app/data/`.
+- Original photos and screenshots are in `public/`.
+- The **Download résumé (PDF)** link on `/resume` serves `public/documents/heng-jun-yong-resume.pdf`. **Print web résumé** opens the browser’s print dialog.
 
-## Learn More
+## Vercel and Route 53
 
-To learn more about Next.js, take a look at the following resources:
+Import the repository into Vercel, or use the existing Vercel project. The repository sets the framework preset to Nuxt. Use the default Nuxt build settings with Node.js 26.x. If the old project has a custom build command or output directory, clear that override. [Vercel Node.js 26 support](https://vercel.com/changelog/node-js-26-lts-is-now-generally-available-on-vercel)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Add `fujianmian.com` in the project's Domains settings. In the public Route 53 hosted zone for `fujianmian.com`, enter the exact DNS record Vercel shows for the apex domain and any verification record it requests. Confirm that Vercel verifies the domain and provisions HTTPS. [Vercel custom domain setup](https://vercel.com/docs/domains/set-up-custom-domain)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The site uses `https://fujianmian.com` for canonical URLs and the sitemap.

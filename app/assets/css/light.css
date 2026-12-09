@@ -1,0 +1,201 @@
+@media screen {
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f7f5ee;
+    --surface: #fdfcf7;
+    --surface-raised: #e7ebdf;
+    --line: #d4d9cb;
+    --line-strong: #b6c1af;
+    --text: #192e26;
+    --muted: #4d5d53;
+    --accent: #a13d27;
+    --primary: #234638;
+    --mint: #a13d27;
+    --body: "DM Sans Variable", "Segoe UI", Arial, sans-serif;
+    --mono: var(--body);
+    --serif: "Instrument Serif", Georgia, serif;
+  }
+
+  :where(:root[data-theme="light"]) ::selection { color: var(--surface); background: var(--primary); }
+  :where(:root[data-theme="light"]) .skip-link { color: var(--surface); background: var(--primary); }
+
+  :where(:root[data-theme="light"]) .site-header { background: var(--bg); }
+  :where(:root[data-theme="light"]) .header-inner { min-height: 4.7rem; }
+
+  :where(:root[data-theme="light"]) .brand {
+    font: 800 .94rem/1 var(--body);
+    letter-spacing: -.035em;
+  }
+
+  :where(:root[data-theme="light"]) .brand-mark { border: 0; border-radius: .2rem; color: var(--surface); background: var(--primary); }
+  :where(:root[data-theme="light"]) .brand-terminal,
+  :where(:root[data-theme="light"]) .theme-sun { display: none; }
+  :where(:root[data-theme="light"]) .theme-moon { display: block; }
+  :where(:root[data-theme="light"]) .brand-initials { display: block; padding-bottom: .16rem; font: italic 1.42rem/1 var(--serif); }
+
+  :where(:root[data-theme="light"]) .header-contact:hover { background: var(--surface-raised); }
+  :where(:root[data-theme="light"]) .button { border-radius: .25rem; }
+  :where(:root[data-theme="light"]) .button-primary { color: var(--surface); }
+  :where(:root[data-theme="light"]) .button-primary:hover { border-color: var(--text); background: var(--text); }
+  :where(:root[data-theme="light"]) .button-secondary { border-color: var(--line); background: transparent; }
+  :where(:root[data-theme="light"]) .button-secondary:hover { border-color: var(--primary); background: var(--surface-raised); }
+
+  :where(:root[data-theme="light"]) .eyebrow {
+    font: 700 .76rem/1.5 var(--body);
+    letter-spacing: .105em;
+  }
+
+  :where(:root[data-theme="light"]) .text-link { color: var(--text); border-color: var(--line); }
+  :where(:root[data-theme="light"]) .text-link:hover { color: var(--accent); border-color: currentColor; }
+
+  :where(:root[data-theme="light"]) .hero-section { border: 0; background: none; }
+  :where(:root[data-theme="light"]) .home-hero {
+    grid-template-columns: minmax(0, 1.38fr) minmax(15rem, 1fr);
+    gap: clamp(2.3rem, 8vw, 8rem);
+    padding-block: clamp(3.8rem, 8.3vw, 7.1rem);
+  }
+
+  :where(:root[data-theme="light"]) .hero-role::before { border-radius: 50%; box-shadow: none; }
+  :where(:root[data-theme="light"]) .home-hero h1 {
+    margin-top: .85rem;
+    font: 400 clamp(5rem, 10.3vw, 9.3rem)/.78 var(--serif);
+    letter-spacing: -.043em;
+  }
+  :where(:root[data-theme="light"]) .hero-last-word { font-style: italic; }
+  :where(:root[data-theme="light"]) .hero-introduction { margin-top: clamp(1.45rem, 2.9vw, 2.55rem); color: var(--muted); }
+
+  :where(:root[data-theme="light"]) .developer-panel {
+    position: relative;
+    isolation: isolate;
+    margin: 0 1.1rem 1.1rem 0;
+    padding: clamp(.56rem, 1.1vw, .98rem);
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: var(--surface);
+    box-shadow: none;
+  }
+
+  :where(:root[data-theme="light"]) .developer-panel::after {
+    position: absolute;
+    z-index: -1;
+    inset: 1rem -1.1rem -1.1rem 1rem;
+    border: 1px solid var(--line-strong);
+    background: repeating-linear-gradient(-45deg, #e6ebdc 0 3px, #e9eee0 3px 6px);
+    content: "";
+  }
+
+  :where(:root[data-theme="light"]) .developer-panel-bar,
+  :where(:root[data-theme="light"]) .profile-facts,
+  :where(:root[data-theme="light"]) .developer-panel-link { display: none; }
+  :where(:root[data-theme="light"]) .developer-panel-body { display: block; padding: 0; }
+  :where(:root[data-theme="light"]) .developer-panel-body img {
+    position: relative;
+    height: auto;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 0;
+    filter: saturate(.78);
+  }
+
+  :where(:root[data-theme="light"]) .expertise-band { border: 0; color: var(--surface); background: var(--text); }
+  :where(:root[data-theme="light"]) .expertise-inner { gap: clamp(1.2rem, 6vw, 5.3rem); padding-block: 1.12rem; }
+  :where(:root[data-theme="light"]) .expertise-inner h2 { color: #d4e1d3; font-family: var(--body); }
+  :where(:root[data-theme="light"]) .expertise-inner ul { display: flex; flex-wrap: wrap; gap: .35rem clamp(1rem, 5vw, 4.25rem); }
+  :where(:root[data-theme="light"]) .expertise-inner li { padding: 0; border: 0; }
+  :where(:root[data-theme="light"]) .expertise-inner strong { color: var(--surface); font-size: .95rem; font-weight: 570; }
+  :where(:root[data-theme="light"]) .expertise-inner li svg,
+  :where(:root[data-theme="light"]) .expertise-inner small { display: none; }
+
+  :where(:root[data-theme="light"]) .home-section { padding-block: clamp(3.1rem, 6.6vw, 6.1rem); }
+  :where(:root[data-theme="light"]) :is(.section-heading h2, .experience-feature h2, .site-footer h2) {
+    font: 400 clamp(3rem, 5.5vw, 5.3rem)/.98 var(--serif);
+    letter-spacing: -.025em;
+  }
+
+  :where(:root[data-theme="light"]) .project-grid { gap: clamp(1.2rem, 3vw, 2.2rem); }
+  :where(:root[data-theme="light"]) .project-card { border-radius: .2rem; }
+  :where(:root[data-theme="light"]) .project-cover { aspect-ratio: 2.18; border-bottom: 0; background: var(--surface-raised); }
+  :where(:root[data-theme="light"]) .project-cover-text {
+    color: var(--bg);
+    background: repeating-linear-gradient(90deg, transparent 0 47px, #ffffff12 47px 48px),
+      repeating-linear-gradient(0deg, transparent 0 47px, #ffffff12 47px 48px), var(--primary);
+  }
+  :where(:root[data-theme="light"]) .project-cover-text[data-project="quietly"] { color: var(--bg); background-color: #74412f; }
+  :where(:root[data-theme="light"]) .project-cover-text[data-project="google-workspace-attendance"] { color: var(--bg); background-color: #434958; }
+  :where(:root[data-theme="light"]) .project-cover-text :is(.architecture, .cover-label) { display: none; }
+  :where(:root[data-theme="light"]) .light-cover-label {
+    display: inline-block;
+    padding: .35em .65em .4em;
+    border-block: 1px solid #ffffff75;
+    font: italic clamp(1.25rem, 3.65vw, 2.75rem)/1 var(--serif);
+    text-align: center;
+  }
+
+  :where(:root[data-theme="light"]) .project-content h3 { font: 400 clamp(2.45rem, 4vw, 3.6rem)/.98 var(--serif); }
+  :where(:root[data-theme="light"]) .tech-list li {
+    padding: .16rem .57rem;
+    border: 1px solid #d6ddd0;
+    border-radius: 2rem;
+    color: #324a3d;
+    background: #eff2e9;
+    font: 620 .75rem/1.6 var(--body);
+  }
+
+  :where(:root[data-theme="light"]) .experience-band { background: var(--surface-raised); }
+  :where(:root[data-theme="light"]) .experience-feature img { aspect-ratio: 1.6; border: 0; border-radius: .2rem; }
+  :where(:root[data-theme="light"]) .experience-feature .text-link { border-color: #aebbac; }
+  :where(:root[data-theme="light"]) .about-milestones h2 { font: 400 clamp(2.9rem, 4.2vw, 4.4rem)/.98 var(--serif); }
+  :where(:root[data-theme="light"]) .milestone-list { border-inline: 0; border-radius: 0; background: none; }
+  :where(:root[data-theme="light"]) .milestone-list a { padding-inline: 0; }
+  :where(:root[data-theme="light"]) .milestone-list a:hover { background: none; }
+  :where(:root[data-theme="light"]) .milestone-list time { font: 550 .78rem/1.3 var(--body); }
+
+  :where(:root[data-theme="light"]) .site-footer { color: var(--surface); background: var(--text); }
+  :where(:root[data-theme="light"]) .site-footer :focus-visible { outline-color: #efad93; }
+  :where(:root[data-theme="light"]) .footer-email, :where(:root[data-theme="light"]) .contact-links a { color: var(--surface); }
+  :where(:root[data-theme="light"]) .footer-links p { color: #d4e1d3; font: 500 .85rem/1.4 var(--body); }
+  :where(:root[data-theme="light"]) .contact-links a { padding-inline: .1rem; border-color: transparent; }
+
+  :where(:root[data-theme="light"]) .page-heading {
+    margin-bottom: clamp(1.3rem, 3.7vw, 3.3rem);
+    padding: 0 0 clamp(1.1rem, 2.9vw, 2.15rem);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: none;
+  }
+
+  :where(:root[data-theme="light"]) .page-heading h1 { font: 400 clamp(4.15rem, 10vw, 8rem)/.85 var(--serif); letter-spacing: -.04em; }
+  :where(:root[data-theme="light"]) .page-index a { color: var(--text); border-color: var(--line); font: 660 .8rem/1.5 var(--body); }
+  :where(:root[data-theme="light"]) .page-index a:hover { border-color: var(--accent); }
+  :where(:root[data-theme="light"]) .resume-heading { align-items: end; }
+  :where(:root[data-theme="light"]) .resume-heading > div > .resume-role { color: var(--text); }
+  :where(:root[data-theme="light"]) .resume-portrait { border-radius: 0; background: var(--surface); }
+  :where(:root[data-theme="light"]) .resume-layout { gap: clamp(1.4rem, 6vw, 5rem); }
+  :where(:root[data-theme="light"]) .resume-index { border: 0; border-radius: 0; background: none; }
+  :where(:root[data-theme="light"]) .resume-index ul { padding: 0; }
+  :where(:root[data-theme="light"]) .resume-index a { border-left: 1px solid var(--line); border-radius: 0; font: 670 .86rem/1.4 var(--body); }
+  :where(:root[data-theme="light"]) .resume-section { padding: 0; border: 0; border-radius: 0; background: none; }
+  :where(:root[data-theme="light"]) .resume-section + .resume-section { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  :where(:root[data-theme="light"]) .resume-section h2 { font: 400 clamp(2.35rem, 4vw, 3.2rem)/.98 var(--serif); }
+  :where(:root[data-theme="light"]) .resume-entry h3 span { color: var(--muted); }
+  :where(:root[data-theme="light"]) .resume-entry-heading p { font: .83rem/1.4 var(--body); }
+  :where(:root[data-theme="light"]) .resume-skills > div { padding: 0; border: 0; background: none; }
+
+  :where(:root[data-theme="light"]) .timeline-year h2 { color: var(--text); font: 400 clamp(3.2rem, 6vw, 5.5rem)/.98 var(--serif); }
+  :where(:root[data-theme="light"]) .timeline-entry::before { border-radius: 50%; transform: none; }
+  :where(:root[data-theme="light"]) .timeline-entry article { border-radius: .2rem; }
+  :where(:root[data-theme="light"]) .timeline-entry img { border: 0; border-radius: .13rem; }
+  :where(:root[data-theme="light"]) .timeline-copy h3 { font: 400 clamp(2.05rem, 3.6vw, 3.1rem)/.95 var(--serif); }
+}
+
+@media screen and (max-width: 43rem) {
+  :where(:root[data-theme="light"]) .header-inner { min-height: auto; }
+  :where(:root[data-theme="light"]) .home-hero { grid-template-columns: 1fr; gap: 2.25rem; padding-block: 2.75rem; }
+  :where(:root[data-theme="light"]) .home-hero h1 { font-size: clamp(5.6rem, 16vw, 8.15rem); }
+  :where(:root[data-theme="light"]) .developer-panel { width: min(87%, 21.5rem); margin-inline: auto; }
+  :where(:root[data-theme="light"]) .expertise-inner { gap: .42rem; }
+  :where(:root[data-theme="light"]) .expertise-inner ul { column-gap: .92rem; }
+  :where(:root[data-theme="light"]) .resume-heading h1 { font-size: clamp(3.7rem, 13vw, 5.85rem); }
+  :where(:root[data-theme="light"]) .resume-index a { border: 1px solid var(--line); }
+}

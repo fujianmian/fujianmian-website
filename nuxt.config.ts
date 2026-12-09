@@ -1,0 +1,35 @@
+import { navigation } from "./shared/site";
+import { systemThemeQuery, themeStorageKey } from "./shared/theme";
+
+const initializeTheme = `(() => {
+  let saved;
+  try { saved = localStorage.getItem(${JSON.stringify(themeStorageKey)}); } catch {}
+  document.documentElement.dataset.theme = saved === "light" || saved === "dark"
+    ? saved
+    : matchMedia(${JSON.stringify(systemThemeQuery)}).matches ? "dark" : "light";
+})();`;
+
+export default defineNuxtConfig({
+  compatibilityDate: "2026-12-09",
+  css: [
+    "@fontsource-variable/dm-sans/wght.css",
+    "@fontsource-variable/ibm-plex-sans/wght.css",
+    "@fontsource/ibm-plex-mono/latin-500.css",
+    "@fontsource/instrument-serif/latin-400.css",
+    "@fontsource/instrument-serif/latin-400-italic.css",
+    "~/assets/css/site.css",
+    "~/assets/css/light.css",
+  ],
+  app: {
+    head: {
+      htmlAttrs: { lang: "en" },
+      link: [{ rel: "icon", type: "image/png", href: "/favicon.png" }],
+      script: [{ id: "initialize-theme", innerHTML: initializeTheme, tagPriority: "critical" }],
+    },
+  },
+  nitro: {
+    prerender: {
+      routes: [...navigation.map(({ path }) => path), "/sitemap.xml"],
+    },
+  },
+});
