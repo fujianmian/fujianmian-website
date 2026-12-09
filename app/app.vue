@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { profile } from "~/data/profile";
 import { siteUrl } from "#shared/site";
-import { Analytics } from '@vercel/analytics/vue';
 
 const route = useRoute();
 const homeTitle = `${profile.name} · ${profile.role}`;
@@ -26,7 +25,6 @@ useSeoMeta({
 </script>
 
 <template>
-  <Analytics />
   <NuxtRouteAnnouncer />
   <a class="skip-link" href="#main-content">Skip to content</a>
   <SiteHeader />
