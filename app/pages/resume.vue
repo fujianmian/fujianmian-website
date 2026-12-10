@@ -21,6 +21,18 @@ const resumeSections = [
   { id: "languages", label: "Languages" },
 ];
 
+function replaySectionHighlight(id: string) {
+  const section = document.getElementById(id);
+  const highlight = section?.getAnimations().find(
+    (animation) => animation instanceof CSSAnimation && animation.animationName === "resume-section-highlight",
+  );
+
+  if (highlight) {
+    highlight.currentTime = 0;
+    highlight.play();
+  }
+}
+
 function printResume() {
   window.print();
 }
@@ -38,9 +50,9 @@ function printResume() {
           <a class="button button-primary" href="/documents/heng-jun-yong-resume.pdf" download="Heng Jun Yong.pdf">
             <Download :size="17" aria-hidden="true" /> Download résumé (PDF)
           </a>
-          <button type="button" class="button button-secondary" @click="printResume">
+          <!-- <button type="button" class="button button-secondary" @click="printResume">
             <Printer :size="17" aria-hidden="true" /> Print web résumé
-          </button>
+          </button> -->
         </div>
         <p class="print-contact">
           <a :href="`mailto:${profile.email}`">{{ profile.email }}</a>
@@ -55,7 +67,7 @@ function printResume() {
       <nav class="resume-index" aria-label="Résumé sections">
         <ul>
           <li v-for="section in resumeSections" :key="section.id">
-            <a :href="`#${section.id}`">{{ section.label }}</a>
+            <a :href="`#${section.id}`" @click="replaySectionHighlight(section.id)">{{ section.label }}</a>
           </li>
         </ul>
       </nav>
