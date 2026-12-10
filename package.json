@@ -18,6 +18,7 @@
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/instrument-serif": "^5.2.0",
     "@lucide/vue": "^1.89.0",
+    "@microsoft/clarity": "^1.0.2",
     "@vercel/analytics": "^2.0.1",
     "nuxt": "4.7.1",
     "vue": "^3.5.0"
