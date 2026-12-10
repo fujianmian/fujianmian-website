@@ -2,6 +2,7 @@
 import { ArrowUpRight, Download, Printer } from "@lucide/vue";
 import { profile } from "~/data/profile";
 import { resume } from "~/data/resume";
+import { replayTargetHighlight } from "~/utils/replayTargetHighlight";
 import { siteUrl } from "#shared/site";
 
 const description = `Résumé of ${profile.name}. ${profile.introduction}`;
@@ -20,18 +21,6 @@ const resumeSections = [
   { id: "achievements", label: "Achievements" },
   { id: "languages", label: "Languages" },
 ];
-
-function replaySectionHighlight(id: string) {
-  const section = document.getElementById(id);
-  const highlight = section?.getAnimations().find(
-    (animation) => animation instanceof CSSAnimation && animation.animationName === "resume-section-highlight",
-  );
-
-  if (highlight) {
-    highlight.currentTime = 0;
-    highlight.play();
-  }
-}
 
 function printResume() {
   window.print();
@@ -67,7 +56,7 @@ function printResume() {
       <nav class="resume-index" aria-label="Résumé sections">
         <ul>
           <li v-for="section in resumeSections" :key="section.id">
-            <a :href="`#${section.id}`" @click="replaySectionHighlight(section.id)">{{ section.label }}</a>
+            <a :href="`#${section.id}`" @click="replayTargetHighlight(section.id)">{{ section.label }}</a>
           </li>
         </ul>
       </nav>

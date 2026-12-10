@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { projects } from "~/data/projects";
+import { replayTargetHighlight } from "~/utils/replayTargetHighlight";
 
 const description = "Web, cloud, and mobile projects by Heng Jun Yong.";
 useSeoMeta({
@@ -19,7 +20,9 @@ useSeoMeta({
 
     <nav class="page-index" aria-label="Jump to a project">
       <ul>
-        <li v-for="project in projects" :key="project.slug"><a :href="`#${project.slug}`">{{ project.title }}</a></li>
+        <li v-for="project in projects" :key="project.slug">
+          <a :href="`#${project.slug}`" @click="replayTargetHighlight(project.slug)">{{ project.title }}</a>
+        </li>
       </ul>
     </nav>
 
