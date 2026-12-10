@@ -10,6 +10,7 @@ const initializeTheme = `(() => {
 })();`;
 
 export default defineNuxtConfig({
+  modules: ["@nuxt/scripts"],
   compatibilityDate: "2026-12-09",
   css: [
     "@fontsource-variable/dm-sans/wght.css",
@@ -32,4 +33,12 @@ export default defineNuxtConfig({
       routes: [...navigation.map(({ path }) => path), "/sitemap.xml"],
     },
   },
+  scripts: {
+    registry: {
+      clarity: {
+        id: 'zqo0gqdq49',
+        trigger: 'onNuxtReady',
+      }
+    }
+  }
 });

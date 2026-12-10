@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { profile } from "~/data/profile";
 import { siteUrl } from "#shared/site";
-import Clarity from '@microsoft/clarity';
+// import Clarity from '@microsoft/clarity';
 
 const route = useRoute();
-const projectId = "zqo0gqdq49";
+// const projectId = "zqo0gqdq49";
 const homeTitle = `${profile.name} · ${profile.role}`;
 const canonicalUrl = computed(() => new URL(route.path.replace(/\/$/, "") || "/", siteUrl).href);
 
-onMounted(() => {
-  Clarity.init(projectId);
-});
+// onMounted(() => {
+//   Clarity.init(projectId);
+// });
 
 useHead({
   titleTemplate: (title) => title ? `${title} · ${profile.name}` : homeTitle,
