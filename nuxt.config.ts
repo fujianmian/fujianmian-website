@@ -38,6 +38,7 @@ export default defineNuxtConfig({
       clarity: {
         id: 'zqo0gqdq49',
         trigger: 'onNuxtReady',
+        // bundle: false,
       }
     }
   }
