@@ -1,4 +1,5 @@
 export const siteUrl = "https://fujianmian.com";
+export const quietlyCaseStudyPath = "/projects/quietly";
 
 export const navigation = [
   { path: "/", label: "Home" },
@@ -6,3 +7,5 @@ export const navigation = [
   { path: "/resume", label: "Resume" },
   { path: "/timeline", label: "Timeline" },
 ] as const;
+
+export const publicPagePaths = [...navigation.map(({ path }) => path), quietlyCaseStudyPath];

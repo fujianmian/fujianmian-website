@@ -5,8 +5,8 @@ import { siteUrl } from "#shared/site";
 
 const route = useRoute();
 // const projectId = "zqo0gqdq49";
-const homeTitle = `${profile.name} | ${profile.role}`;
-const homeDescription = `Explore ${profile.name}’s full-stack portfolio, featuring .NET development, AWS cloud projects, Flutter apps, and software engineering experience.`;
+const homeTitle = `${profile.name} | Software Developer Portfolio · Malaysia`;
+const homeDescription = `${profile.name} is a software engineering graduate from APU in Malaysia. Explore his full-stack .NET and AWS projects, Flutter apps, and Razer internship.`;
 const canonicalUrl = computed(() => new URL(route.path.replace(/\/$/, "") || "/", siteUrl).href);
 
 // onMounted(() => {

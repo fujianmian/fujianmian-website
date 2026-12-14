@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { projects } from "~/data/projects";
+import { profile } from "~/data/profile";
 import { replayTargetHighlight } from "~/utils/replayTargetHighlight";
 
-const description = "Web, cloud, and mobile projects by Heng Jun Yong.";
+const title = "Software Development Projects";
+const description = `Explore ${profile.name}’s software development projects, from ASP.NET and AWS web applications to Flutter apps and a hackathon AI learning platform.`;
 useSeoMeta({
-  title: "Projects",
+  title,
   description,
-  ogTitle: "Projects · Heng Jun Yong",
+  ogTitle: `${title} · ${profile.name}`,
   ogDescription: description,
 });
 </script>
@@ -14,8 +16,8 @@ useSeoMeta({
 <template>
   <div class="container page-shell">
     <header class="page-heading">
-      <h1>Projects</h1>
-      <p>Full-stack applications, cloud integrations, and mobile development.</p>
+      <h1>Software development projects</h1>
+      <p>Full-stack web apps built with ASP.NET and AWS, Android development with Flutter, and hackathon projects.</p>
     </header>
 
     <nav class="page-index" aria-label="Jump to a project">

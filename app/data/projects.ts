@@ -1,22 +1,26 @@
 import type { Project } from "./types";
+import { quietlyCaseStudyPath } from "#shared/site";
+
+export const quietly: Project = {
+  slug: "quietly",
+  title: "Quietly",
+  eyebrow: "Final Year Project",
+  description: "A mobile application that automates Do Not Disturb behaviour with configurable rules for time, location, calendar events, activity, and user-defined profiles.",
+  highlights: [
+    "Built intelligent notification management with priority app alerts, emergency-keyword bypass, and rule prioritisation.",
+    "Placed 1st Runner-Up at the university Final Year Project Showcase among 100+ Software Engineering students.",
+  ],
+  featuredTech: ["Flutter", "Mobile Development"],
+  tech: ["Flutter", "Kotlin", "Android"],
+  visualLabel: "FYP 2026",
+  links: {
+    github: "https://github.com/fujianmian/DND",
+    caseStudy: quietlyCaseStudyPath,
+  },
+};
 
 export const projects: Project[] = [
-  {
-    slug: "quietly",
-    title: "Quietly",
-    eyebrow: "Final Year Project",
-    description: "A mobile application that automates Do Not Disturb behaviour with configurable rules for time, location, calendar events, activity, and user-defined profiles.",
-    highlights: [
-      "Built intelligent notification management with priority app alerts, emergency-keyword bypass, and rule prioritisation.",
-      "Placed 1st Runner-Up at the university Final Year Project Showcase among 100+ Software Engineering students.",
-    ],
-    featuredTech: ["Flutter", "Mobile Development"],
-    tech: ["Flutter", "Mobile Development"],
-    visualLabel: "FYP 2026",
-    links: {
-      github: "https://github.com/fujianmian/DND",
-    },
-  },
+  quietly,
   {
     slug: "easeprop",
     title: "EaseProp",

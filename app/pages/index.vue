@@ -4,6 +4,27 @@ import { profile } from "~/data/profile";
 import { projects } from "~/data/projects";
 import { resume } from "~/data/resume";
 import { timeline } from "~/data/timeline";
+import { siteUrl } from "#shared/site";
+
+const introduction = "I’m a software engineering graduate from Asia Pacific University in Malaysia. I build full-stack web apps with .NET and AWS and mobile apps with Flutter.";
+
+useHead({
+  script: [{
+    type: "application/ld+json",
+    textContent: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      url: `${siteUrl}/`,
+      mainEntity: {
+        "@type": "Person",
+        name: profile.name,
+        jobTitle: profile.role,
+        image: `${siteUrl}${profile.portrait.src}`,
+        sameAs: profile.socials.filter(({ id }) => id === "github" || id === "linkedin").map(({ href }) => href),
+      },
+    }),
+  }],
+});
 
 const nameParts = profile.name.split(" ");
 const nameFirstLine = nameParts.slice(0, -1).join(" ");
@@ -26,7 +47,7 @@ const coreStack = [
       <div class="hero-copy">
         <p class="eyebrow hero-role">{{ profile.role }}</p>
         <h1 id="home-title">{{ nameFirstLine }} <span class="hero-last-word">{{ nameLastWord }}<span aria-hidden="true">.</span></span></h1>
-        <p class="hero-introduction">{{ profile.introduction }}</p>
+        <p class="hero-introduction">{{ introduction }}</p>
         <div class="hero-actions">
           <NuxtLink class="button button-primary" to="/projects">
             View projects <ArrowRight :size="18" aria-hidden="true" />

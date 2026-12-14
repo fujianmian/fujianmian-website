@@ -48,6 +48,9 @@ const coverIcons = {
           Project details <ArrowRight :size="16" aria-hidden="true" />
         </NuxtLink>
         <template v-else>
+          <NuxtLink v-if="project.links?.caseStudy" class="text-link" :to="project.links.caseStudy">
+            {{ project.title }} case study <ArrowRight :size="16" aria-hidden="true" />
+          </NuxtLink>
           <a
             v-if="project.links?.github"
             class="text-link"

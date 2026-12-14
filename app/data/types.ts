@@ -15,5 +15,5 @@ export interface Project {
   tech: string[];
   visualLabel?: string;
   image?: PortfolioImage;
-  links?: { github?: string; demoVideo?: string };
+  links?: { github?: string; demoVideo?: string; caseStudy?: string };
 }

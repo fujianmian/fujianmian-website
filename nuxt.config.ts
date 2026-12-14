@@ -1,4 +1,4 @@
-import { navigation } from "./shared/site";
+import { publicPagePaths } from "./shared/site";
 import { systemThemeQuery, themeFavicons, themeStorageKey } from "./shared/theme";
 
 const initializeTheme = `(() => {
@@ -30,7 +30,7 @@ export default defineNuxtConfig({
   },
   nitro: {
     prerender: {
-      routes: [...navigation.map(({ path }) => path), "/sitemap.xml"],
+      routes: [...publicPagePaths, "/sitemap.xml"],
     },
   },
   scripts: {
