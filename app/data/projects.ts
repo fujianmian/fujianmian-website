@@ -1,5 +1,5 @@
 import type { Project } from "./types";
-import { quietlyCaseStudyPath } from "#shared/site";
+import { devmatchCaseStudyPath, quietlyCaseStudyPath } from "#shared/site";
 
 export const quietly: Project = {
   slug: "quietly",
@@ -16,6 +16,24 @@ export const quietly: Project = {
   links: {
     github: "https://github.com/fujianmian/DND",
     caseStudy: quietlyCaseStudyPath,
+  },
+};
+
+export const skill3: Project = {
+  slug: "devmatch",
+  title: "Skill³",
+  eyebrow: "DevMatch Hackathon 2024 · Front-End Developer",
+  description: "A skills portfolio prototype that brings together event discovery, a progress dashboard, and blockchain-backed certificates on the MasChain testnet.",
+  highlights: [
+    "Turned Figma designs into responsive Next.js screens and contributed the sidebar, dashboard visualisations, and event browsing UI.",
+    "Earned a third-place award with the team at DevMatch 2024.",
+  ],
+  featuredTech: ["Next.js", "TypeScript", "MasChain"],
+  tech: ["Next.js", "TypeScript", "Tailwind CSS", "Chart.js", "MasChain"],
+  image: { src: "/projects/skill3.jpg", alt: "Skill³ dashboard showing skill progress bars, a radar chart, and recent achievements", width: 2557, height: 1459 },
+  links: {
+    github: "https://github.com/skill-3/skill3",
+    caseStudy: devmatchCaseStudyPath,
   },
 };
 
@@ -54,19 +72,7 @@ export const projects: Project[] = [
       demoVideo: "https://youtu.be/px2lVRKZ2GU",
     },
   },
-  {
-    slug: "devmatch",
-    title: "DevMatch Hackathon",
-    eyebrow: "2024 · Front-End Developer",
-    description: "A hackathon project focused on designing and developing responsive, usable user interfaces with Next.js.",
-    highlights: [
-      "Contributed responsive front-end implementation with a strong focus on usability and user experience.",
-      "Helped the team secure third place in the hackathon.",
-    ],
-    featuredTech: ["Next.js", "UI Development"],
-    tech: ["Next.js", "Responsive Design", "User Experience"],
-    image: { src: "/projects/skill3.jpg", alt: "DevMatch hackathon project interface", width: 2557, height: 1459 },
-  },
+  skill3,
   {
     slug: "google-workspace-attendance",
     title: "Attendance System",
