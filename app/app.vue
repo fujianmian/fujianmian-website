@@ -5,7 +5,8 @@ import { siteUrl } from "#shared/site";
 
 const route = useRoute();
 // const projectId = "zqo0gqdq49";
-const homeTitle = `${profile.name} · ${profile.role}`;
+const homeTitle = `${profile.name} | ${profile.role}`;
+const homeDescription = `Explore ${profile.name}’s full-stack portfolio, featuring .NET development, AWS cloud projects, Flutter apps, and software engineering experience.`;
 const canonicalUrl = computed(() => new URL(route.path.replace(/\/$/, "") || "/", siteUrl).href);
 
 // onMounted(() => {
@@ -18,11 +19,11 @@ useHead({
 });
 
 useSeoMeta({
-  description: profile.introduction,
+  description: homeDescription,
   ogType: "website",
   ogSiteName: profile.brand,
   ogTitle: homeTitle,
-  ogDescription: profile.introduction,
+  ogDescription: homeDescription,
   ogUrl: canonicalUrl,
   ogImage: `${siteUrl}${profile.portrait.src}`,
   ogImageAlt: profile.portrait.alt,
