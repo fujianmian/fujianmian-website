@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { ArrowRight, ArrowUpRight, Braces, Cloud, Code, FileText, Layers, Smartphone, Terminal } from "@lucide/vue";
 import { profile } from "~/data/profile";
-import { projects } from "~/data/projects";
-import { resume } from "~/data/resume";
+import { quietly, studyHub } from "~/data/projects";
+import { razerInternship as internship } from "~/data/resume";
 import { timeline } from "~/data/timeline";
 import { siteUrl } from "#shared/site";
-
-const introduction = "I’m a software engineering graduate from Asia Pacific University in Malaysia. I build full-stack web apps with .NET and AWS and mobile apps with Flutter.";
 
 useHead({
   script: [{
@@ -29,8 +27,7 @@ useHead({
 const nameParts = profile.name.split(" ");
 const nameFirstLine = nameParts.slice(0, -1).join(" ");
 const nameLastWord = nameParts.at(-1);
-const featuredProjects = projects.filter(({ slug }) => slug === "studyhub" || slug === "easeprop").reverse();
-const internship = resume.experience[0]!;
+const featuredProjects = [quietly, studyHub];
 const recentMilestones = [...timeline].reverse().slice(0, 3);
 const coreStack = [
   { technology: ".NET", area: "Backend", icon: Code },
@@ -47,7 +44,7 @@ const coreStack = [
       <div class="hero-copy">
         <p class="eyebrow hero-role">{{ profile.role }}</p>
         <h1 id="home-title">{{ nameFirstLine }} <span class="hero-last-word">{{ nameLastWord }}<span aria-hidden="true">.</span></span></h1>
-        <p class="hero-introduction">{{ introduction }}</p>
+        <p class="hero-introduction">{{ profile.introduction }}</p>
         <div class="hero-actions">
           <NuxtLink class="button button-primary" to="/projects">
             View projects <ArrowRight :size="18" aria-hidden="true" />
@@ -64,7 +61,13 @@ const coreStack = [
           <span class="panel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
         </div>
         <div class="developer-panel-body">
-          <img v-bind="profile.portrait" fetchpriority="high" decoding="async">
+          <NuxtImg
+            v-bind="profile.portrait"
+            sizes="345px 689:320px 912:440px"
+            format="webp"
+            fetchpriority="high"
+            decoding="async"
+          />
           <dl class="profile-facts">
             <div><dt>Backend</dt><dd>C# / ASP.NET</dd></div>
             <div><dt>Cloud</dt><dd>AWS</dd></div>
@@ -72,8 +75,8 @@ const coreStack = [
             <div><dt>Testing</dt><dd>Playwright</dd></div>
           </dl>
         </div>
-        <NuxtLink class="developer-panel-link" to="/resume#experience">
-          <span><span class="panel-link-marker" aria-hidden="true"></span> Software engineering at {{ internship.company }}</span>
+        <NuxtLink class="developer-panel-link" :to="`/resume#${internship.id}`">
+          <span><span class="panel-link-marker" aria-hidden="true"></span> Software engineering internship at {{ internship.company }}</span>
           <ArrowUpRight :size="16" aria-hidden="true" />
         </NuxtLink>
       </div>
@@ -107,7 +110,13 @@ const coreStack = [
   <section class="experience-band" aria-labelledby="experience-title">
     <div class="container experience-feature">
       <figure>
-        <img :src="internship.image.src" :alt="internship.image.alt" width="1280" height="960" loading="lazy" decoding="async">
+        <NuxtImg
+          v-bind="internship.image"
+          sizes="388px 420:656px 689:432px 912:560px"
+          format="webp"
+          loading="lazy"
+          decoding="async"
+        />
       </figure>
       <div>
         <p class="eyebrow">Experience</p>
@@ -115,7 +124,7 @@ const coreStack = [
         <p class="experience-role">{{ internship.role }} <span>· {{ internship.dateLabel }}</span></p>
         <p>Developed .NET features, supported testing and releases, and implemented AWS X-Ray tracing with CloudWatch.</p>
         <TechList :items="internship.technologies" />
-        <NuxtLink class="text-link" to="/resume#experience">
+        <NuxtLink class="text-link" :to="`/resume#${internship.id}`">
           Internship details <ArrowUpRight :size="17" aria-hidden="true" />
         </NuxtLink>
       </div>

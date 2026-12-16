@@ -493,6 +493,7 @@ main:focus { outline: none; }
   content: "";
 }
 .timeline-entry article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 31%); align-items: center; gap: .95rem; padding: clamp(.91rem, 2vw, 1.42rem); border: 1px solid var(--line); border-radius: .58rem; background: var(--surface); }
+.timeline-entry article:not(:has(> img)) { grid-template-columns: 1fr; }
 .timeline-copy h3 { margin-block: .28rem .43rem; font-size: clamp(1.34rem, 2.6vw, 2.16rem); }
 .timeline-copy time { font-family: var(--mono); font-weight: 500; letter-spacing: 0; }
 .timeline-copy p:not(.eyebrow) { color: var(--muted); }

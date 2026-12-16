@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ArrowUpRight, Download, Printer } from "@lucide/vue";
 import { profile } from "~/data/profile";
-import { resume } from "~/data/resume";
+import { currentPosition, resume } from "~/data/resume";
 import { replayTargetHighlight } from "~/utils/replayTargetHighlight";
 import { siteUrl } from "#shared/site";
 
@@ -49,7 +49,13 @@ function printResume() {
           <a :href="siteUrl">fujianmian.com</a>
         </p>
       </div>
-      <img v-bind="profile.resumePortrait" class="resume-portrait" decoding="async">
+      <NuxtImg
+        v-bind="profile.resumePortrait"
+        class="resume-portrait"
+        sizes="80px 689:160px"
+        format="webp"
+        decoding="async"
+      />
     </header>
 
     <div class="resume-layout">
@@ -64,7 +70,13 @@ function printResume() {
       <div class="resume-content">
         <section id="experience" class="resume-section" aria-labelledby="experience-heading">
           <h2 id="experience-heading">Experience</h2>
-          <article v-for="entry in resume.experience" :key="entry.id" class="resume-entry">
+          <article :id="currentPosition.id" class="resume-entry">
+            <div class="resume-entry-heading">
+              <h3>{{ currentPosition.role }} <span>· {{ currentPosition.company }}</span></h3>
+              <p>{{ currentPosition.dateLabel }}</p>
+            </div>
+          </article>
+          <article v-for="entry in resume.experience" :id="entry.id" :key="entry.id" class="resume-entry">
             <div class="resume-entry-heading">
               <h3>{{ entry.role }} <span>· {{ entry.company }}</span></h3>
               <p>{{ entry.dateLabel }}</p>
@@ -108,9 +120,14 @@ function printResume() {
             <ul class="list-copy">
               <li v-for="highlight in project.highlights" :key="highlight">{{ highlight }}</li>
             </ul>
-            <a v-if="project.links?.github" class="text-link resume-extra-link" :href="project.links.github" :aria-label="`${project.title} on GitHub`">
-              GitHub <ArrowUpRight :size="16" aria-hidden="true" />
-            </a>
+            <div v-if="project.links?.caseStudy || project.links?.github" class="project-actions">
+              <NuxtLink v-if="project.links?.caseStudy" class="text-link" :to="project.links.caseStudy">
+                {{ project.title }} case study <ArrowUpRight :size="16" aria-hidden="true" />
+              </NuxtLink>
+              <a v-if="project.links?.github" class="text-link" :href="project.links.github" :aria-label="`${project.title} on GitHub`">
+                GitHub <ArrowUpRight :size="16" aria-hidden="true" />
+              </a>
+            </div>
           </article>
         </section>
 

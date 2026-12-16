@@ -13,7 +13,13 @@ const coverIcons = {
 <template>
   <article :id="summary ? undefined : project.slug" class="project-card">
     <div v-if="project.image" class="project-cover">
-      <img v-bind="project.image" loading="lazy" decoding="async">
+      <NuxtImg
+        v-bind="project.image"
+        sizes="388px 420:656px 689:432px 912:600px"
+        format="webp"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
     <div v-else class="project-cover project-cover-text" :data-project="project.slug">
       <div v-if="project.slug === 'easeprop'" class="architecture">
@@ -40,17 +46,14 @@ const coverIcons = {
       <TechList :items="summary ? project.featuredTech : project.tech" />
       <div v-if="summary || project.links" class="project-actions">
         <NuxtLink
-          v-if="summary"
+          v-if="summary || project.links?.caseStudy"
           class="text-link"
-          :to="{ path: '/projects', hash: `#${project.slug}` }"
-          :aria-label="`Read about ${project.title}`"
+          :to="project.links?.caseStudy ?? { path: '/projects', hash: `#${project.slug}` }"
         >
-          Project details <ArrowRight :size="16" aria-hidden="true" />
+          {{ project.title }} {{ project.links?.caseStudy ? 'case study' : 'project details' }}
+          <ArrowRight :size="16" aria-hidden="true" />
         </NuxtLink>
-        <template v-else>
-          <NuxtLink v-if="project.links?.caseStudy" class="text-link" :to="project.links.caseStudy">
-            {{ project.title }} case study <ArrowRight :size="16" aria-hidden="true" />
-          </NuxtLink>
+        <template v-if="!summary">
           <a
             v-if="project.links?.github"
             class="text-link"

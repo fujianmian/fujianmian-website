@@ -1,31 +1,40 @@
+import { profile } from "./profile";
 import { projects } from "./projects";
 
-const resumeProjectSlugs = ["quietly", "easeprop"];
+const resumeProjectSlugs = ["quietly", "easeprop", "devmatch"];
+
+export const currentPosition = {
+  id: "current-position",
+  role: profile.role,
+  company: "Framemotion",
+  startDate: "2026-12-01",
+  dateLabel: "December 2026 – Present",
+};
+
+export const razerInternship = {
+  id: "razer-software-engineering-intern",
+  role: "Software Engineering Intern",
+  company: "Razer",
+  startDate: "2025-04-01",
+  endDate: "2025-09-30",
+  dateLabel: "April 2025 - September 2025",
+  highlights: [
+    "Developed and enhanced .NET web application features through change requests and bug fixes, including front-end and back-end behaviour, server-side validation, and IPv4, IPv6, and CIDR validation.",
+    "Supported manual and automated testing: tracked defects, verified fixes, and worked with developers and UAT users to meet requirements.",
+    "Implemented AWS X-Ray observability for .NET applications and used CloudWatch to troubleshoot tracing, deployment, and application issues.",
+    "Supported releases and production deployments through deployment verification, root-cause analysis, hotfix delivery, and Git branch and merge-conflict resolution.",
+  ],
+  technologies: [".NET", "AWS X-Ray", "CloudWatch", "Git", "Playwright"],
+  image: { src: "/experience/razer-internship.jpg", alt: "Razer internship", width: 1280, height: 960 },
+  link: "https://www.linkedin.com/posts/heng-jun-yong-815455349_razer-internship-softwareengineering-activity-7376271775535484930-bSkz",
+};
 
 export const resume = {
   education: [
     { id: "apu", institution: "Asia Pacific University of Technology & Innovation", abbreviation: "APU", period: "2023 - 2026", program: "Bachelor's in Software Engineering", cgpa: "3.6" },
     { id: "dmu", institution: "De Montfort University", abbreviation: "DMU", period: "2023 - 2026", program: "Bachelor's in Software Engineering", cgpa: "3.6" },
   ],
-  experience: [
-    {
-      id: "razer-software-engineering-intern",
-      role: "Software Engineering Intern",
-      company: "Razer",
-      startDate: "2025-04-01",
-      endDate: "2025-09-30",
-      dateLabel: "April 2025 - September 2025",
-      highlights: [
-        "Developed and enhanced .NET web application features through change requests and bug fixes, including front-end and back-end behaviour, server-side validation, and IPv4, IPv6, and CIDR validation.",
-        "Supported manual and automated testing: tracked defects, verified fixes, and worked with developers and UAT users to meet requirements.",
-        "Implemented AWS X-Ray observability for .NET applications and used CloudWatch to troubleshoot tracing, deployment, and application issues.",
-        "Supported releases and production deployments through deployment verification, root-cause analysis, hotfix delivery, and Git branch and merge-conflict resolution.",
-      ],
-      technologies: [".NET", "AWS X-Ray", "CloudWatch", "Git", "Playwright"],
-      image: { src: "/experience/razer-internship.jpg", alt: "Razer internship" },
-      link: "https://www.linkedin.com/posts/heng-jun-yong-815455349_razer-internship-softwareengineering-activity-7376271775535484930-bSkz",
-    },
-  ],
+  experience: [razerInternship],
   skills: [
     { id: "languages", label: "Languages", items: ["C#", "Java", "TypeScript", "SQL", "Dart", "Python", "C++"] },
     { id: "frameworks", label: "Frameworks & technologies", items: ["ASP.NET", "Next.js", "Flutter", "Firebase"] },

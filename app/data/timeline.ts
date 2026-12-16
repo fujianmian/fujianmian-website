@@ -1,7 +1,6 @@
-import { resume } from "./resume";
-import type { PortfolioImage } from "./types";
-
-const razerExperience = resume.experience[0]!;
+import { quietly, skill3, studyHub } from "./projects";
+import { currentPosition, razerInternship } from "./resume";
+import type { PortfolioImage, Project } from "./types";
 
 interface TimelineEntry {
   id: string;
@@ -11,12 +10,13 @@ interface TimelineEntry {
   title: string;
   organization: string;
   preview: string;
-  description: string;
+  description?: string;
   technologies?: string[];
-  image: PortfolioImage;
+  image?: PortfolioImage;
   kind: string;
   additionalPhoto?: string;
-  project?: { slug: string; label: string };
+  project?: Pick<Project, "slug" | "title" | "links">;
+  experience?: { id: string; label: string };
 }
 
 export const timeline: TimelineEntry[] = [
@@ -33,7 +33,7 @@ export const timeline: TimelineEntry[] = [
     image: { src: "/events/devmatch-2024-timeline.jpg", alt: "Devmatch Hackathon 2024", width: 1600, height: 1200 },
     kind: "Hackathon",
     additionalPhoto: "/events/devmatch-2024.jpg",
-    project: { slug: "devmatch", label: "Skill³ project" },
+    project: skill3,
   },
   {
     id: "eth-uprising-workshop",
@@ -49,16 +49,17 @@ export const timeline: TimelineEntry[] = [
   },
   {
     id: "razer-internship",
-    date: razerExperience.startDate,
-    dateLabel: razerExperience.dateLabel,
+    date: razerInternship.startDate,
+    dateLabel: razerInternship.dateLabel,
     year: "2025",
-    title: razerExperience.role,
-    organization: razerExperience.company,
+    title: razerInternship.role,
+    organization: razerInternship.company,
     preview: "Enhanced .NET web applications, supported testing, and implemented AWS observability during a software engineering internship.",
     description: "Developed and enhanced .NET web application features, supported manual and automated testing, implemented AWS X-Ray observability with CloudWatch, and contributed to release verification, hotfix delivery, and production deployments.",
-    technologies: razerExperience.technologies,
-    image: { ...razerExperience.image, width: 1280, height: 960 },
+    technologies: razerInternship.technologies,
+    image: razerInternship.image,
     kind: "Experience",
+    experience: { id: razerInternship.id, label: "Razer internship details" },
   },
   {
     id: "devmatch-hackathon-2025",
@@ -97,7 +98,7 @@ export const timeline: TimelineEntry[] = [
     technologies: ["Next.js", "AWS Cognito", "RDS", "S3", "Route 53", "Amazon Bedrock"],
     image: { src: "/events/GreatAIHackathon.jpg", alt: "Great AI Hackathon 2025 team", width: 1280, height: 960 },
     kind: "Hackathon",
-    project: { slug: "studyhub", label: "StudyHub project" },
+    project: studyHub,
   },
   {
     id: "final-year-project-showcase-2026",
@@ -109,8 +110,19 @@ export const timeline: TimelineEntry[] = [
     preview: "Won 1st Runner-Up for Quietly, a rule-based mobile app for intelligent Do Not Disturb management.",
     description: "Won 1st Runner-Up at the Final Year Project Showcase among more than 100 Software Engineering students for Quietly. The Flutter app automates Do Not Disturb behaviour through configurable rules for time, location, calendar events, activity, and user-defined profiles.",
     technologies: ["Flutter", "Mobile Development", "Notification Management"],
-    image: { src: "/events/FYP%20SHOWCASE.jpeg", alt: "Final Year Project Showcase award ceremony", width: 1008, height: 756 },
+    image: { src: "/events/FYP SHOWCASE.jpeg", alt: "Final Year Project Showcase award ceremony", width: 1008, height: 756 },
     kind: "Achievement",
-    project: { slug: "quietly", label: "Quietly project" },
+    project: quietly,
+  },
+  {
+    id: currentPosition.id,
+    date: currentPosition.startDate,
+    dateLabel: currentPosition.dateLabel,
+    year: currentPosition.startDate.slice(0, 4),
+    title: currentPosition.role,
+    organization: currentPosition.company,
+    preview: "Started as a Backend Developer at Framemotion.",
+    kind: "Experience",
+    experience: { id: currentPosition.id, label: "Backend Developer résumé entry" },
   },
 ];

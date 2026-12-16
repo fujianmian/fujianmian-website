@@ -21,7 +21,14 @@ defineProps<{ project: Project; title: string; eyebrow?: string }>();
       </div>
     </header>
 
-    <img v-if="project.image" v-bind="project.image" class="case-study-image" decoding="async">
+    <NuxtImg
+      v-if="project.image"
+      v-bind="project.image"
+      class="case-study-image"
+      sizes="388px 420:656px 689:864px"
+      format="webp"
+      decoding="async"
+    />
 
     <div class="case-study-copy">
       <slot />

@@ -37,6 +37,24 @@ export const skill3: Project = {
   },
 };
 
+export const studyHub: Project = {
+  slug: "studyhub",
+  title: "StudyHub",
+  eyebrow: "Great AI Hackathon 2025 · Team Leader",
+  description: "An AI-powered learning platform created during the Great AI Hackathon, with a cloud-backed architecture for generating learning content.",
+  highlights: [
+    "Led a four-member team, coordinated development work, and owned the backend architecture.",
+    "Integrated Cognito, RDS, S3, Route 53, and Amazon Bedrock; developed and debugged the AI learning assistant.",
+  ],
+  featuredTech: ["Next.js", "AWS", "Amazon Bedrock"],
+  tech: ["Next.js", "AWS Cognito", "RDS", "S3", "Route 53", "Amazon Bedrock"],
+  image: { src: "/projects/studyhub.jpg", alt: "StudyHub project interface", width: 2528, height: 1463 },
+  links: {
+    github: "https://github.com/fujianmian/TrialGreatHack",
+    demoVideo: "https://youtu.be/px2lVRKZ2GU",
+  },
+};
+
 export const projects: Project[] = [
   quietly,
   {
@@ -55,23 +73,7 @@ export const projects: Project[] = [
       github: "https://github.com/kairui1012/SuperNiubi_AWS_PROJECT",
     },
   },
-  {
-    slug: "studyhub",
-    title: "StudyHub",
-    eyebrow: "Great AI Hackathon 2025 · Team Leader",
-    description: "An AI-powered learning platform created during the Great AI Hackathon, with a cloud-backed architecture for generating learning content.",
-    highlights: [
-      "Led a four-member team, coordinated development work, and owned the backend architecture.",
-      "Integrated Cognito, RDS, S3, Route 53, and Amazon Bedrock; developed and debugged the AI learning assistant.",
-    ],
-    featuredTech: ["Next.js", "AWS", "Amazon Bedrock"],
-    tech: ["Next.js", "AWS Cognito", "RDS", "S3", "Route 53", "Amazon Bedrock"],
-    image: { src: "/projects/studyhub.jpg", alt: "StudyHub project interface", width: 2528, height: 1463 },
-    links: {
-      github: "https://github.com/fujianmian/TrialGreatHack",
-      demoVideo: "https://youtu.be/px2lVRKZ2GU",
-    },
-  },
+  studyHub,
   skill3,
   {
     slug: "google-workspace-attendance",

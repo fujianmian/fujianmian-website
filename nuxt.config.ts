@@ -1,6 +1,16 @@
 import { publicPagePaths } from "./shared/site";
 import { systemThemeQuery, themeFavicons, themeStorageKey } from "./shared/theme";
 
+const imageDensities = [1, 2];
+const imageWidths = [80, 160, 320, 340, 345, 388, 400, 432, 440, 560, 600, 656, 864];
+// Vercel needs every responsive width, including high-density variants, in its allowlist.
+const imageScreens = Object.fromEntries(
+  imageWidths.flatMap((width) => imageDensities.map((density) => {
+    const variantWidth = width * density;
+    return [`image${variantWidth}`, variantWidth];
+  })),
+);
+
 const initializeTheme = `(() => {
   let saved;
   try { saved = localStorage.getItem(${JSON.stringify(themeStorageKey)}); } catch {}
@@ -10,7 +20,13 @@ const initializeTheme = `(() => {
 })();`;
 
 export default defineNuxtConfig({
-  modules: ["@nuxt/scripts"],
+  modules: ["@nuxt/scripts", "@nuxt/image"],
+  image: {
+    screens: imageScreens,
+    densities: imageDensities,
+    quality: 85,
+    vercel: { formats: ["image/webp"] },
+  },
   compatibilityDate: "2026-12-09",
   css: [
     "@fontsource-variable/dm-sans/wght.css",

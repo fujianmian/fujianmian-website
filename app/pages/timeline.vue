@@ -40,21 +40,33 @@ const entriesByYear = years.map((year) => ({
               <p class="eyebrow">{{ entry.kind }} <span aria-hidden="true">·</span> <time :datetime="entry.date">{{ entry.dateLabel }}</time></p>
               <h3>{{ entry.title }}</h3>
               <p class="timeline-organization">{{ entry.organization }}</p>
-              <p>{{ entry.description }}</p>
+              <p v-if="entry.description">{{ entry.description }}</p>
               <TechList v-if="entry.technologies" :items="entry.technologies" />
-              <div v-if="entry.project || entry.additionalPhoto || entry.kind === 'Experience'" class="timeline-actions">
-                <NuxtLink v-if="entry.project" :to="{ path: '/projects', hash: `#${entry.project.slug}` }" class="text-link">
-                  {{ entry.project.label }} <ArrowUpRight :size="16" aria-hidden="true" />
+              <div v-if="entry.project || entry.additionalPhoto || entry.experience" class="timeline-actions">
+                <NuxtLink
+                  v-if="entry.project"
+                  :to="entry.project.links?.caseStudy ?? { path: '/projects', hash: `#${entry.project.slug}` }"
+                  class="text-link"
+                >
+                  {{ entry.project.title }} {{ entry.project.links?.caseStudy ? 'case study' : 'project details' }}
+                  <ArrowUpRight :size="16" aria-hidden="true" />
                 </NuxtLink>
-                <NuxtLink v-if="entry.kind === 'Experience'" to="/resume#experience" class="text-link">
-                  Internship details <ArrowUpRight :size="16" aria-hidden="true" />
+                <NuxtLink v-if="entry.experience" :to="`/resume#${entry.experience.id}`" class="text-link">
+                  {{ entry.experience.label }} <ArrowUpRight :size="16" aria-hidden="true" />
                 </NuxtLink>
                 <a v-if="entry.additionalPhoto" :href="entry.additionalPhoto" class="text-link">
                   <Image :size="16" aria-hidden="true" /> Additional event photo
                 </a>
               </div>
             </div>
-            <img v-bind="entry.image" loading="lazy" decoding="async">
+            <NuxtImg
+              v-if="entry.image"
+              v-bind="entry.image"
+              sizes="340px 420:400px 912:320px"
+              format="webp"
+              loading="lazy"
+              decoding="async"
+            />
           </article>
         </li>
       </ol>
