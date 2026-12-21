@@ -166,6 +166,7 @@
   }
 
   :where(:root[data-theme="light"]) .page-heading h1 { font: 400 clamp(4.15rem, 10vw, 8rem)/.85 var(--serif); letter-spacing: -.04em; }
+  :where(:root[data-theme="light"]) .backend-project-page .page-heading h1 { font-size: clamp(3.15rem, 6vw, 5.25rem); line-height: .98; }
   :where(:root[data-theme="light"]) .page-index a { color: var(--text); border-color: var(--line); font: 660 .8rem/1.5 var(--body); }
   :where(:root[data-theme="light"]) .page-index a:hover { border-color: var(--accent); }
   :where(:root[data-theme="light"]) .resume-heading { align-items: end; }

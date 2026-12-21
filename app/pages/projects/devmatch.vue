@@ -2,6 +2,7 @@
 import { ArrowRight } from "@lucide/vue";
 import { profile } from "~/data/profile";
 import { skill3 } from "~/data/projects";
+import { studyHubCaseStudyPath } from "#shared/site";
 
 const title = `${skill3.title} at DevMatch 2024`;
 const description = `How ${profile.name} helped build ${skill3.title}, a Next.js prototype for discovering events, tracking skills, and viewing MasChain certificates.`;
@@ -34,6 +35,7 @@ useSeoMeta({
       <NuxtLink class="text-link" to="/timeline#devmatch-hackathon-2024">
         See the DevMatch milestone <ArrowRight :size="16" aria-hidden="true" />
       </NuxtLink>
+      <p>For my backend work, see <NuxtLink :to="studyHubCaseStudyPath">how I built StudyHub’s learning assistant</NuxtLink>.</p>
     </section>
   </ProjectCaseStudy>
 </template>

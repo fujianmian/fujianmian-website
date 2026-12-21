@@ -1,4 +1,6 @@
 export const siteUrl = "https://fujianmian.com";
+export const propEaseCaseStudyPath = "/projects/easeprop";
+export const studyHubCaseStudyPath = "/projects/studyhub";
 export const quietlyCaseStudyPath = "/projects/quietly";
 export const devmatchCaseStudyPath = "/projects/devmatch";
 
@@ -11,6 +13,8 @@ export const navigation = [
 
 export const publicPagePaths = [
   ...navigation.map(({ path }) => path),
+  propEaseCaseStudyPath,
+  studyHubCaseStudyPath,
   quietlyCaseStudyPath,
   devmatchCaseStudyPath,
 ];

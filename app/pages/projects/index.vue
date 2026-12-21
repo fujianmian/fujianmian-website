@@ -3,8 +3,8 @@ import { projects } from "~/data/projects";
 import { profile } from "~/data/profile";
 import { replayTargetHighlight } from "~/utils/replayTargetHighlight";
 
-const title = "Software Development Projects";
-const description = `Explore ${profile.name}’s software development projects, from ASP.NET and AWS web applications to Flutter apps and a hackathon AI learning platform.`;
+const title = "Backend Developer Portfolio | ASP.NET Core & AWS";
+const description = `Explore ${profile.name}’s backend projects, including an ASP.NET Core property management system and an AI learning platform built with AWS.`;
 useSeoMeta({
   title,
   description,
@@ -14,10 +14,10 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="container page-shell">
+  <div class="container page-shell backend-project-page">
     <header class="page-heading">
-      <h1>Software development projects</h1>
-      <p>Full-stack web apps built with ASP.NET and AWS, Android development with Flutter, and hackathon projects.</p>
+      <h1>Backend development and cloud projects</h1>
+      <p>These are my university and hackathon projects. Start with PropEase to see how a payment reaches the database, or explore StudyHub to see how the app handles a failed AI request.</p>
     </header>
 
     <nav class="page-index" aria-label="Jump to a project">

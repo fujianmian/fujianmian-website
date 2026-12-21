@@ -23,7 +23,7 @@ const coverIcons = {
     </div>
     <div v-else class="project-cover project-cover-text" :data-project="project.slug">
       <div v-if="project.slug === 'easeprop'" class="architecture">
-        <span><Code :size="22" aria-hidden="true" /> ASP.NET</span>
+        <span><Code :size="22" aria-hidden="true" /> ASP.NET Core</span>
         <i aria-hidden="true"></i>
         <span><Cloud :size="22" aria-hidden="true" /> AWS</span>
         <i aria-hidden="true"></i>

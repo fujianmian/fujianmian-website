@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowRight, ArrowUpRight } from "@lucide/vue";
+import { ArrowRight, ArrowUpRight, Play } from "@lucide/vue";
 import type { Project } from "~/data/types";
 
 defineProps<{ project: Project; title: string; eyebrow?: string }>();
@@ -14,6 +14,9 @@ defineProps<{ project: Project; title: string; eyebrow?: string }>();
       <div class="project-actions">
         <a v-if="project.links?.github" class="text-link" :href="project.links.github">
           {{ project.title }} source code <ArrowUpRight :size="16" aria-hidden="true" />
+        </a>
+        <a v-if="project.links?.demoVideo" class="text-link" :href="project.links.demoVideo">
+          <Play :size="14" aria-hidden="true" /> Watch the {{ project.title }} demo
         </a>
         <NuxtLink class="text-link" :to="{ path: '/projects', hash: `#${project.slug}` }">
           All software development projects <ArrowRight :size="16" aria-hidden="true" />

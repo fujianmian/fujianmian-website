@@ -1,5 +1,23 @@
 import type { Project } from "./types";
-import { devmatchCaseStudyPath, quietlyCaseStudyPath } from "#shared/site";
+import { devmatchCaseStudyPath, propEaseCaseStudyPath, quietlyCaseStudyPath, studyHubCaseStudyPath } from "#shared/site";
+
+export const propEase: Project = {
+  slug: "easeprop",
+  title: "PropEase",
+  eyebrow: "Property Management Web Application",
+  description: "PropEase is an ASP.NET Core application for landlords and tenants. Landlords manage properties and leases, while tenants can pay rent, upload documents and request repairs.",
+  highlights: [
+    "Set up AWS services and integrated them with the ASP.NET Core application.",
+    "Wrote Lambda functions, adjusted EC2 Auto Scaling group settings and set up monitoring with X-Ray and CloudWatch.",
+  ],
+  featuredTech: ["ASP.NET Core", "AWS Lambda", "PostgreSQL"],
+  tech: ["ASP.NET Core", "PostgreSQL", "AWS Lambda", "EventBridge", "Amazon S3", "Stripe", "X-Ray", "CloudWatch"],
+  visualLabel: "AWS / ASP.NET Core",
+  links: {
+    github: "https://github.com/kairui1012/SuperNiubi_AWS_PROJECT",
+    caseStudy: propEaseCaseStudyPath,
+  },
+};
 
 export const quietly: Project = {
   slug: "quietly",
@@ -41,9 +59,9 @@ export const studyHub: Project = {
   slug: "studyhub",
   title: "StudyHub",
   eyebrow: "Great AI Hackathon 2025 · Team Leader",
-  description: "An AI-powered learning platform created during the Great AI Hackathon, with a cloud-backed architecture for generating learning content.",
+  description: "StudyHub turns study material into summaries and practice quizzes. Our four-person team built the platform with Next.js and AWS for the Great Malaysia AI Hackathon 2025.",
   highlights: [
-    "Led a four-member team, coordinated development work, and owned the backend architecture.",
+    "Led the team, coordinated development work and took primary responsibility for the backend architecture.",
     "Integrated Cognito, RDS, S3, Route 53, and Amazon Bedrock; developed and debugged the AI learning assistant.",
   ],
   featuredTech: ["Next.js", "AWS", "Amazon Bedrock"],
@@ -52,28 +70,14 @@ export const studyHub: Project = {
   links: {
     github: "https://github.com/fujianmian/TrialGreatHack",
     demoVideo: "https://youtu.be/px2lVRKZ2GU",
+    caseStudy: studyHubCaseStudyPath,
   },
 };
 
 export const projects: Project[] = [
-  quietly,
-  {
-    slug: "easeprop",
-    title: "EaseProp",
-    eyebrow: "Property Management Web Application",
-    description: "A property management web application integrated with AWS services for application workflows, messaging, identity, and secure configuration.",
-    highlights: [
-      "Integrated Amazon S3, RDS, SNS, SQS, SES, Cognito, and Secrets Manager.",
-      "Implemented AWS X-Ray and CloudWatch for continuous monitoring, error tracking, and automated alerting.",
-    ],
-    featuredTech: ["ASP.NET", "AWS", "CloudWatch"],
-    tech: ["ASP.NET", "AWS S3", "RDS", "Cognito", "X-Ray", "CloudWatch"],
-    visualLabel: "AWS / ASP.NET",
-    links: {
-      github: "https://github.com/kairui1012/SuperNiubi_AWS_PROJECT",
-    },
-  },
+  propEase,
   studyHub,
+  quietly,
   skill3,
   {
     slug: "google-workspace-attendance",

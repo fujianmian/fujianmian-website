@@ -1,7 +1,5 @@
 import { profile } from "./profile";
-import { projects } from "./projects";
-
-const resumeProjectSlugs = ["quietly", "easeprop", "devmatch"];
+import { propEase, quietly, skill3 } from "./projects";
 
 export const currentPosition = {
   id: "current-position",
@@ -42,7 +40,7 @@ export const resume = {
     { id: "devops-testing", label: "DevOps & testing", items: ["Git", "GitHub", "Jenkins", "GitHub Actions", "Playwright"] },
     { id: "concepts", label: "Concepts", items: ["OOP", "SDLC", "Agile", "CI/CD"] },
   ],
-  selectedProjects: projects.filter(({ slug }) => resumeProjectSlugs.includes(slug)),
+  selectedProjects: [quietly, propEase, skill3],
   achievements: [
     { id: "quietly-fyp-showcase", title: "1st Runner-Up, Final Year Project Showcase", description: "Recognised for Quietly among more than 100 Software Engineering students." },
     { id: "great-ai-hackathon-final-round", title: "Final Round, Great AI Hackathon 2025", description: "Advanced to the final round as team leader for StudyHub." },

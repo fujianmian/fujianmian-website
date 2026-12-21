@@ -422,6 +422,7 @@ main:focus { outline: none; }
   background: radial-gradient(ellipse at 100% 0%, #2b254a 0, transparent 65%), var(--surface);
 }
 .page-heading h1 { font-size: clamp(2.85rem, 6.4vw, 5.35rem); letter-spacing: -.052em; }
+.backend-project-page .page-heading h1 { font-size: clamp(2.35rem, 4.6vw, 4.15rem); line-height: 1.06; text-wrap: balance; }
 .page-heading h1 + p { margin-top: .56rem; }
 .page-heading > p, .resume-heading > div > p:not(.eyebrow) { color: var(--muted); font-size: 1rem; }
 

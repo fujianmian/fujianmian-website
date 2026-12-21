@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ArrowRight, ArrowUpRight, Braces, Cloud, Code, FileText, Layers, Smartphone, Terminal } from "@lucide/vue";
 import { profile } from "~/data/profile";
-import { quietly, studyHub } from "~/data/projects";
+import { propEase, studyHub } from "~/data/projects";
 import { razerInternship as internship } from "~/data/resume";
 import { timeline } from "~/data/timeline";
 import { siteUrl } from "#shared/site";
@@ -27,7 +27,8 @@ useHead({
 const nameParts = profile.name.split(" ");
 const nameFirstLine = nameParts.slice(0, -1).join(" ");
 const nameLastWord = nameParts.at(-1);
-const featuredProjects = [quietly, studyHub];
+const introduction = "I’m a software developer based in Selangor, Malaysia. I build backend services with C#, ASP.NET Core and AWS. During my internship at Razer, I added AWS X-Ray tracing to .NET applications to help the team investigate errors.";
+const featuredProjects = [propEase, studyHub];
 const recentMilestones = [...timeline].reverse().slice(0, 3);
 const coreStack = [
   { technology: ".NET", area: "Backend", icon: Code },
@@ -44,10 +45,10 @@ const coreStack = [
       <div class="hero-copy">
         <p class="eyebrow hero-role">{{ profile.role }}</p>
         <h1 id="home-title">{{ nameFirstLine }} <span class="hero-last-word">{{ nameLastWord }}<span aria-hidden="true">.</span></span></h1>
-        <p class="hero-introduction">{{ profile.introduction }}</p>
+        <p class="hero-introduction">{{ introduction }}</p>
         <div class="hero-actions">
           <NuxtLink class="button button-primary" to="/projects">
-            View projects <ArrowRight :size="18" aria-hidden="true" />
+            Explore backend projects <ArrowRight :size="18" aria-hidden="true" />
           </NuxtLink>
           <NuxtLink class="button button-secondary" to="/resume">
             <FileText :size="16" aria-hidden="true" /> View résumé
@@ -97,7 +98,7 @@ const coreStack = [
 
   <section class="container home-section" aria-labelledby="selected-work">
     <div class="section-heading">
-      <h2 id="selected-work">Selected work</h2>
+      <h2 id="selected-work">Selected backend projects</h2>
       <NuxtLink class="text-link" to="/projects">
         All projects <ArrowRight :size="18" aria-hidden="true" />
       </NuxtLink>
